@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "name": "lvh-omni-web3-ocr-intel",
+  "title": "LVH Omni AI: Smart Contract Audit, Invoice OCR & Crypto Intel",
+  "description": "Pay-per-event Actor & MCP bridge calling LVH Institute's production Slither/Aderyn pre-audit, Document OCR-to-JSON, and Crypto/Web3 Bounty Intel API.",
+  "version": "1.0",
+  "dockerfile": "./Dockerfile",
+  "input": {
+    "title": "LVH Omni Actor Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+      "action": {
+        "title": "Action",
+        "type": "string",
+        "editor": "select",
+        "enum": [
+          "audit",
+          "ocr",
+          "crypto_intel"
+        ],
+        "default": "crypto_intel"
+      },
+      "payload": {
+        "title": "Request JSON Payload",
+        "type": "object",
+        "editor": "json",
+        "prefill": {
+          "symbol": "BTC",
+          "include_bounties": true
+        }
+      }
+    }
+  }
+}
