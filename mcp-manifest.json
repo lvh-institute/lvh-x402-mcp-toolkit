@@ -1,0 +1,47 @@
+{
+  "name": "lvh-omni-mcp",
+  "display_name": "LVH Institute Omni MCP Server (x402 USDC)",
+  "version": "24.0.0",
+  "transport": "streamable-http",
+  "endpoint": "https://lvh.institute/api/x402/mcp",
+  "catalog_url": "https://lvh.institute/api/x402/catalog",
+  "openapi_url": "https://lvh.institute/api/x402/openapi-rapidapi.json",
+  "payment_protocol": "x402",
+  "accepted_networks": [
+    {
+      "network": "base",
+      "asset": "USDC",
+      "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "payTo": "0x1BACF97E4AE0a48631Af06b65321A913ea0578C1"
+    },
+    {
+      "network": "solana",
+      "asset": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "87R7LGyk8MfKhxrTBRDYBFw4KndkBrRjakfdzGrARTSf"
+    }
+  ],
+  "tools": [
+    {
+      "name": "smart_contract_audit",
+      "title": "LVH Smart Contract Security Pre-Audit (Static + Slither/Aderyn)",
+      "description": "Runs real static vulnerability triage (and Slither/Aderyn when installed) on Solidity/Rust/Python smart-contract snippets or public GitHub repos, returning prioritized severity findings and remediation hints.",
+      "price_usd": 1.5,
+      "endpoint": "https://lvh.institute/api/x402/v1/audit"
+    },
+    {
+      "name": "document_ocr_json",
+      "title": "LVH Structured Document & Invoice OCR-to-JSON",
+      "description": "Hybrid OCR + table extraction turning invoice/receipt/contract images (base64) or raw text into clean Markdown + structured JSON tables.",
+      "price_usd": 0.05,
+      "endpoint": "https://lvh.institute/api/x402/v1/ocr"
+    },
+    {
+      "name": "crypto_web3_intel",
+      "title": "LVH Crypto/Web3 Market & Open Bounty Intel Feed",
+      "description": "Returns live Top-500 market snapshots, anomaly alerts, calibrated public quant signals, and top open verified Web3 bounties/contests/hackathons.",
+      "price_usd": 0.1,
+      "endpoint": "https://lvh.institute/api/x402/v1/crypto-intel"
+    }
+  ]
+}
