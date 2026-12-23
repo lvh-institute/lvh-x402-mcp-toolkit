@@ -1,0 +1,163 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LVH Institute Omni AI, Web3 Audit & OCR API (x402-Ready)",
+    "version": "24.0.0",
+    "description": "Production API suite for Smart Contract Security Pre-Audit (Slither/Aderyn), Structured Document OCR-to-JSON, and Crypto/Web3 Market & Bounty Intelligence."
+  },
+  "servers": [
+    {
+      "url": "https://lvh.institute",
+      "description": "LVH Institute Production API"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "RapidAPIProxySecret": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Proxy-Secret"
+      },
+      "LVHLicenseKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-LVH-License-Key"
+      },
+      "X402Payment": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-PAYMENT"
+      }
+    }
+  },
+  "paths": {
+    "/api/x402/v1/audit": {
+      "post": {
+        "operationId": "smart_contract_audit",
+        "summary": "LVH Smart Contract Security Pre-Audit (Static + Slither/Aderyn)",
+        "description": "Runs real static vulnerability triage (and Slither/Aderyn when installed) on Solidity/Rust/Python smart-contract snippets or public GitHub repos, returning prioritized severity findings and remediation hints. (x402: $1.50 USDC/call or RapidAPI subscription)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code_text": {
+                    "type": "string",
+                    "description": "Solidity/Rust/Python contract source code."
+                  },
+                  "repo_url": {
+                    "type": "string",
+                    "description": "Optional public GitHub repository URL."
+                  },
+                  "tech_stack": {
+                    "type": "string",
+                    "default": "solidity",
+                    "enum": [
+                      "solidity",
+                      "rust",
+                      "python"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "402": {
+            "description": "Payment Required — x402 USDC challenge returned in body & X-PAYMENT-REQUIRED header"
+          }
+        }
+      }
+    },
+    "/api/x402/v1/ocr": {
+      "post": {
+        "operationId": "document_ocr_json",
+        "summary": "LVH Structured Document & Invoice OCR-to-JSON",
+        "description": "Hybrid OCR + table extraction turning invoice/receipt/contract images (base64) or raw text into clean Markdown + structured JSON tables. (x402: $0.05 USDC/call or RapidAPI subscription)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image_base64": {
+                    "type": "string",
+                    "description": "Base64-encoded PNG/JPG/WEBP image."
+                  },
+                  "text_input": {
+                    "type": "string",
+                    "description": "Optional raw document/table text for instant JSON parsing."
+                  },
+                  "filename": {
+                    "type": "string",
+                    "default": "document.png"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "default": "doc_invoice"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "402": {
+            "description": "Payment Required — x402 USDC challenge returned in body & X-PAYMENT-REQUIRED header"
+          }
+        }
+      }
+    },
+    "/api/x402/v1/crypto-intel": {
+      "post": {
+        "operationId": "crypto_web3_intel",
+        "summary": "LVH Crypto/Web3 Market & Open Bounty Intel Feed",
+        "description": "Returns live Top-500 market snapshots, anomaly alerts, calibrated public quant signals, and top open verified Web3 bounties/contests/hackathons. (x402: $0.10 USDC/call or RapidAPI subscription)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "symbol": {
+                    "type": "string",
+                    "description": "Optional ticker filter (e.g. BTC, ETH, SOL)."
+                  },
+                  "include_bounties": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "default": 15,
+                    "minimum": 1,
+                    "maximum": 50
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful JSON response"
+          },
+          "402": {
+            "description": "Payment Required — x402 USDC challenge returned in body & X-PAYMENT-REQUIRED header"
+          }
+        }
+      }
+    }
+  }
+}
