@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "LVH Omni AI Output",
+  "description": "Structured JSON result returned by LVH Institute Smart Contract Audit, Document OCR, or Crypto/Web3 Intel API.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "API Response Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
